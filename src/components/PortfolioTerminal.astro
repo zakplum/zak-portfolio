@@ -1,0 +1,130 @@
+<div class="terminal-launcher" data-terminal-launcher hidden>
+  <button type="button" aria-label="Open terminal" aria-haspopup="dialog" aria-controls="portfolio-terminal" aria-expanded="false" aria-keyshortcuts="Alt+Shift+P">
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+      <rect x="2.5" y="4.5" width="19" height="15" />
+      <path d="m6.5 8.5 3.5 3.5-3.5 3.5m6 0h4.5" />
+    </svg>
+  </button>
+  <span class="terminal-tooltip" aria-hidden="true">Open terminal</span>
+  <span class="sr-only" role="status" data-terminal-load-status></span>
+</div>
+
+<dialog id="portfolio-terminal" aria-labelledby="terminal-title">
+  <div class="terminal-window">
+    <header class="terminal-titlebar">
+      <h2 id="terminal-title">ZakOS Terminal</h2>
+      <div class="terminal-controls">
+        <button type="button" data-terminal-action="minimize" aria-label="Minimise terminal" title="Minimise terminal">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M3 7.5h8" /></svg>
+        </button>
+        <button type="button" data-terminal-action="maximize" aria-label="Maximise terminal" title="Maximise terminal" aria-pressed="false">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><rect x="2.5" y="2.5" width="9" height="9" /></svg>
+        </button>
+        <button type="button" data-terminal-action="close" aria-label="Close terminal" title="Close terminal">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="m4 4 6 6m0-6-6 6" /></svg>
+        </button>
+      </div>
+    </header>
+    <div class="terminal-toolbar">
+      <span class="terminal-shortcut" aria-hidden="true">Alt + Shift + P</span>
+      <button type="button" data-terminal-action="copy">Copy output</button>
+      <span class="sr-only" role="status" data-terminal-copy-status></span>
+    </div>
+    <div class="terminal-screen">
+      <div class="terminal-log" role="log" aria-label="Terminal output" tabindex="0"></div>
+      <form class="terminal-form">
+        <span class="terminal-prompt" aria-hidden="true">visitor@zakplumridge.dev:~$</span>
+        <label class="sr-only" for="terminal-command">Terminal command</label>
+        <div class="terminal-entry">
+          <input id="terminal-command" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="terminal-instructions" />
+          <span class="terminal-caret" aria-hidden="true"></span>
+        </div>
+      </form>
+      <div class="terminal-suggestions" role="status"></div>
+    </div>
+    <p id="terminal-instructions" class="sr-only">Type help for commands. Use the arrow keys for history, Tab for completion, and Escape to close.</p>
+    <span class="terminal-resize" aria-hidden="true"></span>
+  </div>
+</dialog>
+
+<style>
+  .terminal-launcher {
+    position: relative;
+  }
+
+  .terminal-launcher button {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+  }
+
+  .terminal-launcher button:is(:hover, [aria-expanded="true"]) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .terminal-tooltip {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 0.45rem);
+    left: 0;
+    display: none;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font: 0.75rem/1.4 var(--mono);
+    white-space: nowrap;
+  }
+
+  .terminal-launcher:has(button[aria-expanded="false"]):is(:hover, :focus-within) .terminal-tooltip {
+    display: block;
+  }
+</style>
+
+<script>
+  const launcher = document.querySelector<HTMLElement>('[data-terminal-launcher]')!;
+  const toggle = launcher.querySelector('button')!;
+  const status = launcher.querySelector<HTMLElement>('[data-terminal-load-status]')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#portfolio-terminal')!;
+  let controller: Awaited<ReturnType<typeof import('../scripts/portfolio-terminal').createTerminal>> | undefined;
+  let loading = false;
+
+  async function openTerminal() {
+    if (loading) return;
+    if (controller) {
+      controller.open();
+      return;
+    }
+
+    loading = true;
+    toggle.setAttribute('aria-busy', 'true');
+    status.textContent = '';
+    try {
+      const { createTerminal } = await import('../scripts/portfolio-terminal');
+      controller = await createTerminal(dialog, toggle);
+      controller.open();
+    } catch {
+      status.textContent = 'The terminal could not load. Please try opening it again.';
+    } finally {
+      loading = false;
+      toggle.removeAttribute('aria-busy');
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    toggle.focus({ preventScroll: true });
+    void openTerminal();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.code !== 'KeyP' || !event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    if (!event.repeat) void openTerminal();
+  });
+  launcher.hidden = false;
+</script>

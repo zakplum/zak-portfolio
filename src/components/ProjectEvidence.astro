@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+}
+
+const { project } = Astro.props;
+const { visual } = project;
+---
+
+<section class="case-study-panel" aria-labelledby={'project-' + project.slug + '-evidence'}>
+  <header class="case-study-panel-heading">
+    <h4 id={'project-' + project.slug + '-evidence'} class="case-study-label">
+      {visual?.kind === 'workflow' ? 'Contribution & impact' : 'Research results'}
+    </h4>
+    <span class="case-study-label">{project.role}</span>
+  </header>
+
+  <dl class="case-study-metrics">
+    {project.highlights.map(metric => (
+      <div>
+        <dt class="case-study-label">{metric.label}</dt>
+        <dd>{metric.value}</dd>
+      </div>
+    ))}
+  </dl>
+
+  {visual && (
+    <figure class="case-study-figure">
+      <figcaption class="case-study-label">{visual.title}</figcaption>
+      {visual.kind === 'workflow' ? (
+        <ol class="case-study-workflow">
+          {visual.steps.map(step => (
+            <li><strong>{step.label}</strong><span>{step.tool}</span></li>
+          ))}
+        </ol>
+      ) : (
+        <ul class="case-study-bars">
+          {visual.values.map(({ label, score }) => (
+            <li>
+              <span>{label}</span>
+              <span class="case-study-bar-track" aria-hidden="true">
+                <span class="case-study-bar-fill" style={{ width: (score * 100) + '%' }}></span>
+              </span>
+              <span class="case-study-bar-value">{score.toFixed(3).replace(/0$/, '')}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p>{visual.note}</p>
+    </figure>
+  )}
+
+  {project.highlightNote && <p class="case-study-source">{project.highlightNote}</p>}
+</section>

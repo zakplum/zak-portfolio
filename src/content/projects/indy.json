@@ -8,7 +8,7 @@
     "Software",
     "Business tools"
   ],
-  "summary": "Combining local data, API integrations and reporting workflows to explain potential support, opposition and community context.",
+  "summary": "I developed features, integrated APIs and built reporting workflows for a browser-based platform that helps colleagues understand local communities and plan engagement.",
   "stack": [
     "Python",
     "React.js",
@@ -18,8 +18,8 @@
   ],
   "context": "Professional experience · Community intelligence",
   "role": "Application development and reporting workflows",
-  "problem": "Understanding the community around a proposed development means bringing together different kinds of information: potential supporters, local concerns, geography and political context. The challenge is to turn that information into a report that helps people plan engagement.",
-  "contribution": "My work on Indy involved application development, API integration and community intelligence reporting workflows. The report brings an executive summary, potential supporter profiles, a local support map, known objector groups, support themes, political context and resident quotations into one browser-based experience, followed by a summary of what those findings mean.",
+  "problem": "Planning engagement around a proposed development means understanding where local support might come from, what concerns residents raise and who may oppose the proposal.",
+  "contribution": "Indy is a browser-based community intelligence platform that combines supporter records with geographical, political and local information. I developed features, integrated APIs and built reporting workflows that bring these sources into structured reports to help colleagues understand local communities and plan engagement. Each report opens with an executive summary, covers potential supporter profiles, local support maps, known objector groups, support themes, political context and resident quotations, and closes with an interpretation of the findings.",
   "interactionTitle": "Every insight should have a trail.",
   "interactionIntro": "The full report combines summaries, maps, profiles and local context. This smaller, independent demo focuses on one reporting principle: choose a fictional place and follow an insight back to its invented source and limitations.",
   "decisions": [
@@ -64,12 +64,34 @@
   "highlights": [
     {
       "value": "≈14,000",
-      "label": "Supporter records underpinning the platform"
+      "label": "Supporter records used by the platform"
     },
     {
-      "value": "End to end",
-      "label": "Requirements, deployment and staff training"
+      "value": "Delivery role",
+      "label": "Requirements, development, deployment and staff training"
     }
   ],
-  "highlightNote": "Approximate project scale from my CV; the portfolio demo uses fictional data."
+  "visual": {
+    "kind": "workflow",
+    "title": "How it works",
+    "steps": [
+      {
+        "label": "Combine",
+        "tool": "Records and external APIs"
+      },
+      {
+        "label": "Prepare",
+        "tool": "FastAPI and PostgreSQL"
+      },
+      {
+        "label": "Explore",
+        "tool": "React interface"
+      },
+      {
+        "label": "Report",
+        "tool": "Backend reporting workflow"
+      }
+    ],
+    "note": "Simplified data flow from supporter and local data to a location-specific community report."
+  }
 }

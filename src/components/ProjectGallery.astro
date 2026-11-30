@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  images: NonNullable<CollectionEntry<'projects'>['data']['gallery']>;
+  projectTitle: string;
+}
+
+const { images, projectTitle } = Astro.props;
+---
+
+<details class="project-gallery">
+  <summary>Project images<span class="sr-only"> for {projectTitle}</span></summary>
+  <div class="project-gallery-images">
+    {images.map(({ image, alt, caption }) => (
+      <figure>
+        <Image src={image} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 38rem) 90vw, (max-width: 90rem) 80vw, 80rem" />
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    ))}
+  </div>
+</details>
+
+<style>
+  .project-gallery {
+    grid-column: 2 / -1;
+    min-width: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    min-height: 2.75rem;
+    padding-block: 0.75rem;
+    color: var(--accent);
+    font: 0.8125rem/1.5 var(--mono);
+  }
+
+  .project-gallery-images {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 38rem) {
+    .project-gallery {
+      grid-column: 1;
+    }
+  }
+</style>

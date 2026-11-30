@@ -8,7 +8,7 @@
     "Software",
     "Business tools"
   ],
-  "summary": "A discovery and enrichment workflow that turns planning information into a reviewable opportunity pipeline.",
+  "summary": "I built a workflow that helps staff find relevant planning applications, fill gaps in the records and send qualified leads to HubSpot for follow-up.",
   "stack": [
     "Python",
     "React.js",
@@ -17,8 +17,8 @@
   ],
   "context": "Professional experience · Planning discovery",
   "role": "Workflow design and application development",
-  "problem": "Finding relevant opportunities is only the beginning. Incomplete records, inconsistent fields and missing context make it difficult to decide what deserves attention next.",
-  "contribution": "My work on Radar brought discovery, enrichment and manual review into one workflow, with a route for selected opportunities into a CRM. This portfolio walkthrough uses a new interface and fictional records to explain those ideas.",
+  "problem": "Planning applications contain valuable information about potential development opportunities, but inconsistent records and missing details make them difficult to assess efficiently. Radar brings that information into a structured workflow, helping staff identify, review and progress relevant opportunities.",
+  "contribution": "I built a workflow that fetches planning applications, enriches and stores records, and flags missing fields. Staff review and correct records in a React interface before qualified opportunities move into HubSpot.",
   "interactionTitle": "Follow one opportunity through the pipeline.",
   "interactionIntro": "Choose a fictional record, then move through discovery, enrichment and human review. Watch how its information changes before it is ready for a simulated handoff.",
   "decisions": [
@@ -41,12 +41,34 @@
   "highlights": [
     {
       "value": "≈2,500",
-      "label": "Applications monitored"
+      "label": "Planning applications monitored"
     },
     {
       "value": "HubSpot",
-      "label": "Qualified lead handoff"
+      "label": "CRM integration"
     }
   ],
-  "highlightNote": "Approximate project scale from my CV; the portfolio demo uses fictional data."
+  "visual": {
+    "kind": "workflow",
+    "title": "How it works",
+    "steps": [
+      {
+        "label": "Discover",
+        "tool": "Planning data API"
+      },
+      {
+        "label": "Enrich",
+        "tool": "FastAPI and PostgreSQL"
+      },
+      {
+        "label": "Review",
+        "tool": "React interface"
+      },
+      {
+        "label": "Hand off",
+        "tool": "HubSpot API"
+      }
+    ],
+    "note": "Staff use Radar to find relevant applications, fill gaps in the records and send qualified leads to HubSpot for follow-up."
+  }
 }
