@@ -1,5 +1,48 @@
 ---
-import Artwork from './Artwork.astro';
-const {project:p}=Astro.props;
+import type { CollectionEntry } from 'astro:content';
+import ProjectEvidence from './ProjectEvidence.astro';
+import ProjectGallery from './ProjectGallery.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  position: number;
+}
+
+const { project, position } = Astro.props;
+const anchor = 'project-' + project.slug;
+const number = String(position).padStart(2, '0');
+const category = project.category.split(' · ')[0];
 ---
-<article class="project-card" data-areas={p.areas.join('|')}><a class="card-art-link" href={`/projects/${p.slug}/`} aria-label={`Explore ${p.title}`}><Artwork kind={p.slug}/><div class="art-topline"><span>0{p.order} / {p.category}</span><span class="card-arrow" aria-hidden="true">→</span></div><span class="card-explore">Explore the project <span aria-hidden="true">→</span></span></a><div class="card-heading"><h3><a href={`/projects/${p.slug}/`}>{p.title}</a></h3><span>{p.category.split(' · ')[1]}</span></div><p>{p.summary}</p><p class="card-impact"><strong>{p.highlights[0].value}</strong> {p.highlights[0].label}</p><ul class="stack" aria-label="Technologies and methods">{p.stack.map(t=><li>{t}</li>)}</ul></article>
+
+<article id={anchor} class="case-study" data-areas={project.areas.join('|')} data-project-summary={project.summary} aria-labelledby={anchor + '-title'}>
+  <div class="case-study-index">
+    <span class="case-study-number">[{number}]</span>
+    <span class="case-study-label case-study-category">{category}</span>
+  </div>
+
+  <div class="case-study-content">
+    <p class="case-study-label case-study-context">{project.context}</p>
+    <h3 id={anchor + '-title'}>{project.title}</h3>
+    <p class="case-study-subtitle">{project.subtitle}</p>
+    <p>{project.problem}</p>
+
+    <h4 class="case-study-label">Technical approach</h4>
+    <p>{project.contribution}</p>
+
+    <h4 class="case-study-label">Tech stack</h4>
+    <ul class="case-study-stack" aria-label="Tech stack">
+      {project.stack.map(technology => <li>{technology}</li>)}
+    </ul>
+
+    {project.links.length > 0 && (
+      <ul class="case-study-links" aria-label="Project resources">
+        {project.links.map(link => (
+          <li><a href={link.url} aria-label={link.label + ' for ' + project.title}>{link.label}</a></li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  <ProjectEvidence project={project} />
+  {project.gallery?.length ? <ProjectGallery images={project.gallery} projectTitle={project.title} /> : null}
+</article>

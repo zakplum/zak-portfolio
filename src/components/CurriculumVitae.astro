@@ -1,0 +1,389 @@
+---
+import DownloadCv from './DownloadCv.astro';
+
+interface CvEntry {
+  dates: string;
+  title: string;
+  organisation?: string;
+  focus: string;
+  detail?: string;
+  result?: string;
+  resultDetail?: string;
+}
+
+interface CvGroup {
+  id: string;
+  title: string;
+  employer?: { name: string; dates: string; summary: string };
+  entries: CvEntry[];
+}
+
+const groups: CvGroup[] = [
+  {
+    id: 'education',
+    title: 'Education',
+    entries: [
+      {
+        dates: 'Sep 2025 – Aug 2026',
+        title: 'MSc Data Science',
+        organisation: 'University of Sussex',
+        focus: 'Developed a Bayesian U-Net to locate massive dark-matter halos in simulated 21 cm observations.',
+        detail: 'Selected study: Machine Learning, Data Analysis Techniques, Natural Language Processing and Network Science.',
+        result: 'Distinction',
+        resultDetail: 'Dissertation mark: 84%',
+      },
+      {
+        dates: 'Sep 2021 – Jun 2024',
+        title: 'BSc Computer Science',
+        organisation: 'Goldsmiths, University of London',
+        focus: 'For my final-year project, Fair Play, I investigated automated detection of harmful comments in football discussions.',
+        detail: 'Selected study: Machine Learning, Data Mining, Neural Networks, Databases and Algorithms.',
+        result: 'First Class Honours',
+      },
+    ],
+  },
+  {
+    id: 'work-experience',
+    title: 'Work Experience',
+    employer: {
+      name: 'Shared Voice',
+      dates: 'Oct 2021 – Nov 2026',
+      summary: 'Progressed through research, quality assurance and operations roles, ultimately taking responsibility for developing internal data-driven applications.',
+    },
+    entries: [
+      {
+        dates: 'Nov 2025 – Nov 2026',
+        title: 'Account Manager: Operations',
+        focus: 'Built and deployed Indy for community intelligence and Radar for planning-application research. Took both tools from requirements through maintenance and staff training.',
+        result: 'Improved supporter data quality in HubSpot',
+      },
+      {
+        dates: 'Dec 2024 – Nov 2025',
+        title: 'Senior Operations Support',
+        focus: 'Allocated campaigns, tracked KPIs and handled recruitment, onboarding and staff training.',
+        result: 'Managed an engagement team of up to 12',
+      },
+      {
+        dates: 'Jun 2022 – Dec 2024',
+        title: 'Quality Assurance Officer',
+        focus: 'Reviewed supporter calls for quality and compliance, helping maintain accurate records and consistent submission processes.',
+      },
+      {
+        dates: 'Oct 2021 – May 2022',
+        title: 'Market Researcher',
+        focus: 'Conducted telephone research to gather residents’ views on local development proposals.',
+      },
+    ],
+  },
+];
+
+const earlierRoles = [
+  { dates: 'Feb 2021 – Sep 2021', title: 'Senior Energy Consultant', organisation: 'eBuddy365' },
+  { dates: 'Feb 2020 – Sep 2020', title: 'Energy Broker', organisation: 'Monster Group' },
+  { dates: 'Feb 2018 – Aug 2019', title: 'Senior Customer Accounts Manager', organisation: 'Zinc Group' },
+];
+
+const skills = [
+  { label: 'Programming languages', summary: 'Python, JavaScript, TypeScript, SQL' },
+  { label: 'Data science & machine learning', summary: 'PyTorch, scikit-learn, XGBoost, model evaluation' },
+  { label: 'Software development', summary: 'React, Flask, Astro, API integration' },
+  { label: 'Databases & data processing', summary: 'PostgreSQL, NumPy, SciPy, data integration' },
+  { label: 'Tools & platforms', summary: 'Git, GitHub, HubSpot' },
+];
+---
+
+<section id="cv" class="cv-section portfolio-frame" aria-labelledby="cv-title">
+  <div class="cv-heading">
+    <h2 id="cv-title">Curriculum Vitae</h2>
+    <DownloadCv />
+  </div>
+
+  <div class="cv-ledger">
+    {groups.map(group => (
+      <section class="cv-group" aria-labelledby={group.id}>
+        <h3 id={group.id} class="cv-band">{group.title}</h3>
+        <div
+          class:list={[{ 'cv-employer': group.employer }]}
+          role={group.employer ? 'group' : undefined}
+          aria-labelledby={group.employer ? group.id + '-employer' : undefined}
+        >
+          {group.employer && (
+            <div class="cv-employer-header">
+              <p id={group.id + '-employer'}>{group.employer.name}</p>
+              <p class="cv-dates">{group.employer.dates}</p>
+              <p class="cv-employer-summary">{group.employer.summary}</p>
+            </div>
+          )}
+          <ol class="cv-entries" role="list">
+            {group.entries.map(entry => (
+              <li class:list={['cv-entry', { 'cv-entry-wide': !entry.result }]}>
+                <p class="cv-dates">{entry.dates}</p>
+                <div>
+                  <h4>{entry.title}</h4>
+                  {entry.organisation && <p class="cv-organisation">{entry.organisation}</p>}
+                </div>
+                <div class="cv-focus">
+                  <p>{entry.focus}</p>
+                  {entry.detail && <p>{entry.detail}</p>}
+                </div>
+                {entry.result && (
+                  <div class="cv-result">
+                    <p>{entry.result}</p>
+                    {entry.resultDetail && <p>{entry.resultDetail}</p>}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {group.id === 'work-experience' && (
+          <details class="cv-earlier">
+            <summary>Earlier employment</summary>
+            <ol class="cv-entries" role="list">
+              {earlierRoles.map(entry => (
+                <li class="cv-entry cv-entry-earlier">
+                  <p class="cv-dates">{entry.dates}</p>
+                  <div>
+                    <h4>{entry.title}</h4>
+                    <p class="cv-organisation">{entry.organisation}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+      </section>
+    ))}
+
+    <section class="cv-group" aria-labelledby="skills-title">
+      <h3 id="skills-title" class="cv-band">Technical skills</h3>
+      <dl class="cv-skills">
+        {skills.map(skill => (
+          <div>
+            <dt>{skill.label}</dt>
+            <dd>{skill.summary}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</section>
+
+<style>
+  .cv-section {
+    padding-block: clamp(3.25rem, 6.5vw, 6rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .cv-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .cv-heading h2 {
+    margin: 0;
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .cv-ledger {
+    padding: clamp(0.75rem, 1.6vw, 1.5rem);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .cv-group + .cv-group {
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .cv-band,
+  .cv-skills dt,
+  .cv-dates,
+  .cv-organisation,
+  .cv-earlier summary {
+    font-family: var(--mono);
+    letter-spacing: 0.045em;
+    line-height: 1.5;
+  }
+
+  .cv-band {
+    margin: 0;
+    padding: 0.8rem clamp(0.875rem, 1.5vw, 1.5rem);
+    background: var(--soft);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .cv-skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem 1.5rem;
+    margin: 0;
+    padding: 1rem clamp(0.875rem, 1.5vw, 1.5rem);
+  }
+
+  .cv-skills dt {
+    color: var(--accent);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .cv-skills dd {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .cv-employer {
+    border-inline: 1px solid var(--line);
+  }
+
+  .cv-employer-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    padding: 1rem clamp(0.875rem, 1.5vw, 1.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cv-employer-header p {
+    margin: 0;
+  }
+
+  .cv-employer-header p:first-child {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .cv-employer-summary {
+    flex-basis: 100%;
+    color: var(--muted);
+  }
+
+  .cv-employer .cv-entry + .cv-entry {
+    border-top: 1px solid var(--line);
+  }
+
+  .cv-entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cv-entry {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 1.2fr) minmax(0, 2.5fr) minmax(0, 4.25fr) minmax(0, 1.75fr);
+    align-items: start;
+    gap: 0.5rem clamp(0.875rem, 2vw, 1.75rem);
+    padding: clamp(1rem, 1.9vw, 1.6rem) clamp(0.875rem, 1.5vw, 1.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .cv-group > div:not(.cv-employer) .cv-entry:nth-child(even),
+  .cv-earlier .cv-entry:nth-child(even) {
+    background: var(--soft);
+  }
+
+  .cv-entry p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .cv-entry h4 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .cv-dates,
+  .cv-organisation {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .cv-dates {
+    color: var(--accent);
+  }
+
+  .cv-organisation,
+  .cv-focus {
+    color: var(--muted);
+  }
+
+  .cv-focus p + p,
+  .cv-result p + p {
+    margin-top: 0.4rem;
+  }
+
+  .cv-result {
+    color: var(--accent);
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .cv-result p + p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+
+  @media (width > 58rem) {
+    .cv-entry-wide .cv-focus {
+      grid-column: 3 / -1;
+    }
+
+    .cv-entry-earlier > div {
+      grid-column: 2 / -1;
+    }
+  }
+
+  .cv-earlier {
+    border-top: 1px solid var(--line);
+  }
+
+  .cv-earlier summary {
+    min-height: 2.75rem;
+    padding: 0.75rem clamp(0.875rem, 1.5vw, 1.5rem);
+    color: var(--accent);
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 58rem) {
+    .cv-entry {
+      grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr);
+    }
+
+    .cv-focus,
+    .cv-result {
+      grid-column: 2;
+    }
+
+    .cv-result {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .cv-entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cv-focus,
+    .cv-result {
+      grid-column: 1;
+    }
+  }
+</style>

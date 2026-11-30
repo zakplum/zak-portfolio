@@ -7,7 +7,7 @@
   "areas": [
     "Data science"
   ],
-  "summary": "Investigating the spatial distribution of massive dark-matter halos using simulated 21 cm observations.",
+  "summary": "For my MSc dissertation, I tested whether a neural network could use patterns in simulated 21 cm radio observations to locate individual massive dark-matter halos.",
   "stack": [
     "Python",
     "PyTorch",
@@ -18,7 +18,7 @@
   ],
   "context": "MSc Data Science · University of Sussex",
   "role": "Data preparation, model development and experimental evaluation",
-  "problem": "Can a neural network infer the projected positions of massive dark-matter halos from simulated 21 cm brightness-temperature maps? This is a localisation problem: finding individual sources, rather than simply identifying ionised regions.",
+  "problem": "Dark matter cannot be observed directly, but its gravitational influence shapes the distribution of matter in the universe. For my MSc dissertation, I investigated whether a neural network could use patterns in simulated 21 cm radio observations to identify the locations of massive dark-matter halos. This is a localisation problem: the model looks for individual sources rather than simply identifying ionised regions.",
   "contribution": "I built a supervised pipeline that converts simulated density and ionisation fields into mean-subtracted 21 cm maps, aligns them with halo catalogue targets, and trains a U-Net to predict localisation heatmaps. I compared loss functions, target constructions, halo populations, slab depths and architectures, then evaluated independently trained models at 36 redshifts. I also tested whether Monte Carlo dropout could identify unreliable detections.",
   "interactionTitle": "From a signal to a set of detections.",
   "interactionIntro": "Follow an invented region through four linked views: a mean-subtracted input slab, aligned Gaussian targets, an illustrative prediction and matched detections. Select a panel to understand its role, or change the synthetic example. The illustration explains the method; the research results are reported separately below.",
@@ -53,5 +53,24 @@
       "label": "Independently trained redshift models"
     }
   ],
-  "highlightNote": "Recorded dissertation results. Evaluation details and limitations are explained below."
+  "highlightNote": "Source: MSc dissertation. Held-out evaluation used simulated observations.",
+  "visual": {
+    "kind": "scores",
+    "title": "Held-out F1 at z = 7.139",
+    "values": [
+      {
+        "label": "U-Net",
+        "score": 0.306
+      },
+      {
+        "label": "Bubble tracer",
+        "score": 0.245
+      },
+      {
+        "label": "Random field",
+        "score": 0.043
+      }
+    ],
+    "note": "F1 is the harmonic mean of precision (the proportion of detections that are correct) and recall (the proportion of targets found). Scores are on a 0–1 scale. The bubble-tracer comparison is provisional because the selected threshold reached the edge of the search grid."
+  }
 }

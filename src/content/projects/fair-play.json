@@ -2,13 +2,13 @@
   "slug": "fair-play",
   "order": 4,
   "title": "Fair Play",
-  "subtitle": "Reducing the time harmful content stays online.",
+  "subtitle": "Exploring automated moderation of football discussions.",
   "category": "NLP · BSc research",
   "areas": [
     "Data science",
     "Software"
   ],
-  "summary": "Exploring automated moderation to detect abusive football comments sooner and reduce young people’s exposure to harmful content.",
+  "summary": "I evaluated machine learning models for identifying potentially harmful comments in football discussions and built a Flask-backed research prototype.",
   "stack": [
     "Python",
     "scikit-learn",
@@ -17,8 +17,8 @@
   ],
   "context": "BSc Computer Science · Goldsmiths, University of London",
   "role": "Research, dataset preparation, modelling and web prototype",
-  "problem": "Harmful and abusive content can remain visible while it waits for human moderation. I was particularly concerned about young, impressionable people encountering that content. Fair Play aimed to reduce this exposure by exploring an automated moderation tool that could identify harmful comments and enable a faster response than slow human review.",
-  "contribution": "I investigated harmful-language classification as the basis for faster moderation in football discussions. I collected 19,282 comments from r/soccer, used an initial model to assist labelling, manually reviewed the labels and compared Logistic Regression, Random Forest and XGBoost. I also built a Flask-backed interface to make the models accessible through a browser.",
+  "problem": "Online football discussions can contain harmful or abusive language that is difficult to moderate quickly and consistently. Fair Play explored how natural language processing and machine learning could help identify potentially harmful comments, supporting human moderators and enabling earlier intervention.",
+  "contribution": "I collected 19,282 comments from r/soccer, used an initial model to assist labelling, manually reviewed the labels and compared Logistic Regression, Random Forest and XGBoost. I built a Flask-backed prototype to try the classifiers in a browser.",
   "interactionTitle": "What actually improved the model?",
   "interactionIntro": "Explore the recorded experiment comparisons. Choose a model and a feature set to see how precision, recall and F1 changed for the harmful-comment class.",
   "decisions": [
@@ -36,18 +36,18 @@
     },
     {
       "title": "Connect research to an interface",
-      "body": "The repository contains a Flask classification endpoint loading exported models and vectorizers. The prototype is a useful starting point; reliable deployment also requires matching training-time preprocessing and feature construction at inference."
+      "body": "The repository contains a Flask classification endpoint that loads exported models and vectorisers. Reliable deployment would also require inference to use the same preprocessing and feature construction as training."
     }
   ],
   "limitations": "The aim was faster moderation and reduced exposure to harmful content. The experiments evaluate classification; they do not establish faster real-world removal than human moderators or measure reduced exposure among young people. The dataset comes from a single community and labels involve judgement. Reported recall of around 0.70 means many harmful comments were still missed. The explorer presents recorded results, not live inference or production moderation performance.",
   "evidence": "Values are transcribed from the feature-comparison tables in the BSc Final Report. The enhanced-feature table reports precision 0.98, recall 0.70 and F1 0.82 for all three models. The abstract separately reports 0.99 precision for Logistic Regression; that later figure is not substituted into this comparison.",
   "links": [
     {
-      "label": "Explore the source code",
+      "label": "View source code",
       "url": "https://github.com/zakplum/final-year-project"
     },
     {
-      "label": "Read the Flask prototype",
+      "label": "View Flask prototype source",
       "url": "https://github.com/zakplum/final-year-project/blob/main/app.py"
     }
   ],
@@ -58,8 +58,27 @@
     },
     {
       "value": "0.82",
-      "label": "Reported enhanced-feature F1"
+      "label": "Enhanced-feature F1 score"
     }
   ],
-  "highlightNote": "Recorded dissertation results. Evaluation details and limitations are explained below."
+  "highlightNote": "Source: BSc final report, feature-comparison tables.",
+  "visual": {
+    "kind": "scores",
+    "title": "Enhanced-feature results for the harmful class",
+    "values": [
+      {
+        "label": "Precision",
+        "score": 0.98
+      },
+      {
+        "label": "Recall",
+        "score": 0.7
+      },
+      {
+        "label": "F1",
+        "score": 0.82
+      }
+    ],
+    "note": "Scores are on a 0–1 scale. The BSc final report recorded the same scores for Logistic Regression, Random Forest and XGBoost."
+  }
 }

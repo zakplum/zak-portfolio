@@ -1,10 +1,188 @@
 ---
-import '../styles/global.css';
-const {title='Zak Plumridge — Data, software & useful things',description='A portfolio of data science, software and practical tools by Zak Plumridge.'}=Astro.props;
-const origin='https://zak-portfolio-sable.vercel.app';
-const canonical=new URL(Astro.url.pathname,origin).href;
-const pageSlug=Astro.url.pathname.split('/').filter(Boolean).pop()||'home';
-const slug=['about','radar','indy','cosmos','fair-play'].includes(pageSlug)?pageSlug:'home';
-const image=new URL(`/og/${slug}.png`,origin).href;
+import '../styles/editorial.css';
+import PortfolioTerminal from '../components/PortfolioTerminal.astro';
+
+const title = 'Zak Plumridge | Data Science & Software Development';
+const description = 'Explore Zak Plumridge’s portfolio of machine learning research, data-driven applications and practical software tools.';
+const canonical = new URL('/', Astro.site).href;
+const image = new URL('/og/home.png', canonical).href;
+const imageAlt = 'Zak Plumridge. Data. Software. Curiosity. Projects, research and practical tools.';
+const navigation = [
+  { id: 'index', label: 'Index' },
+  { id: 'work', label: 'Projects' },
+  { id: 'about', label: 'About' },
+  { id: 'cv', label: 'CV' },
+  { id: 'contact', label: 'Contact' },
+];
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#fffffc"/><title>{title}</title><link rel="canonical" href={canonical}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Zak Plumridge"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={image}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={`${title} — Zak Plumridge portfolio`}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={image}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/></head><body><a href="#main" class="skip">Skip to content</a><header class="site-header shell"><a href="/" class="logo" aria-label="Zak home">zak<span>.</span></a><nav aria-label="Main navigation"><a href="/#work">Work</a><a href="/about/">About</a><a href="https://linkedin.com/in/zakplumridge" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">→</span></a><a href="https://github.com/zakplum" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">→</span></a></nav><span class="availability"><i></i> Open to opportunities</span></header><main id="main"><slot/></main><footer class="site-footer shell"><a href="/" class="logo" aria-label="Zak home">zak<span>.</span></a><span>Good questions. Thoughtful work.</span><div><a href="/downloads/zak-plumridge-cv.pdf" download>Download CV (PDF)</a><a href="mailto:zakplumridge@outlook.com">Email</a><a href="https://linkedin.com/in/zakplumridge" target="_blank" rel="noopener noreferrer">LinkedIn →</a><a href="https://github.com/zakplum" target="_blank" rel="noopener noreferrer">GitHub →</a></div><small>© {new Date().getFullYear()} Zak Plumridge</small></footer></body></html>
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <script is:inline>
+      (() => {
+        const key = 'portfolio-theme';
+        const root = document.documentElement;
+        const system = window.matchMedia('(prefers-color-scheme: dark)');
+        let preference;
+
+        try {
+          const stored = localStorage.getItem(key);
+          if (stored === 'dark' || stored === 'light') preference = stored;
+        } catch {
+          // The theme still works when browser storage is unavailable.
+        }
+
+        function applyTheme() {
+          root.dataset.theme = preference ?? (system.matches ? 'dark' : 'light');
+        }
+
+        applyTheme();
+
+        document.addEventListener('DOMContentLoaded', () => {
+          const button = document.querySelector('[data-theme-toggle]');
+
+          function updateTheme() {
+            applyTheme();
+            button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+          }
+
+          function setTheme(theme) {
+            preference = theme;
+            try {
+              localStorage.setItem(key, preference);
+            } catch {
+              // Retain the choice for the current page.
+            }
+            updateTheme();
+          }
+
+          button.addEventListener('click', () => {
+            setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+          });
+          root.addEventListener('portfolio:set-theme', event => {
+            if (event.detail === 'dark' || event.detail === 'light') setTheme(event.detail);
+          });
+
+          system.addEventListener('change', updateTheme);
+          updateTheme();
+          button.hidden = false;
+        });
+      })();
+    </script>
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zak Plumridge" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..600;1,400&family=JetBrains+Mono:wght@400..500&family=Space+Grotesk:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="portfolio-header">
+      <div class="portfolio-frame portfolio-header-inner">
+        <div class="portfolio-header-controls">
+          <button type="button" class="portfolio-theme-toggle" data-theme-toggle aria-pressed="false" hidden>Dark mode</button>
+          <PortfolioTerminal />
+        </div>
+        <nav class="portfolio-nav" aria-label="Main navigation" data-track-sections>
+          {navigation.map(({ id, label }) => (
+            <a href={'#' + id} aria-current={id === 'index' ? 'location' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <span class="portfolio-status"><span aria-hidden="true"></span>Open to opportunities</span>
+      </div>
+      <span class="zakos-status" hidden>ZakOS active</span>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="portfolio-footer">
+      <div class="portfolio-frame">
+        <small>© {new Date().getFullYear()}</small>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const nav = document.querySelector('[data-track-sections]');
+  const header = document.querySelector('.portfolio-header');
+
+  if (nav && header) {
+    const links = Array.from(nav.querySelectorAll('a'));
+    const sections = links.flatMap(link => {
+      const section = document.getElementById(link.hash.slice(1));
+      return section ? [{ link, section }] : [];
+    });
+    let frame = 0;
+    let destination = window.location.hash;
+    let wasAtBottom = false;
+
+    function updateActiveSection() {
+      frame = 0;
+      const activationLine = header!.getBoundingClientRect().bottom + 24;
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (wasAtBottom && !atBottom) destination = '';
+      wasAtBottom = atBottom;
+
+      // Near the footer, different anchors can land at the same scroll position.
+      const current = atBottom
+        ? sections.find(({ link, section }) => (
+            link.hash === destination && section.getBoundingClientRect().bottom > activationLine
+          )) ?? sections.at(-1)
+        : sections.findLast(({ section }) => section.getBoundingClientRect().top <= activationLine);
+      if (!atBottom && current?.link.hash === destination) {
+        const anchorTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        if (Math.abs(current.section.getBoundingClientRect().top - anchorTop) < 2) destination = '';
+      }
+
+      for (const { link } of sections) {
+        if (link === (current ?? sections[0])?.link) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    function queueUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateActiveSection);
+    }
+
+    for (const { link } of sections) {
+      link.addEventListener('click', () => {
+        destination = link.hash;
+        queueUpdate();
+      });
+    }
+    window.addEventListener('hashchange', () => {
+      destination = window.location.hash;
+      queueUpdate();
+    });
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate);
+    window.addEventListener('pageshow', queueUpdate);
+    updateActiveSection();
+  }
+</script>
